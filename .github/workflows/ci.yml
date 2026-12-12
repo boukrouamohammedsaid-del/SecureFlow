@@ -1,4 +1,3 @@
-
 name: SecureFlow CI
 
 on:
@@ -37,3 +36,9 @@ jobs:
           done
 
           echo "All required files are present!"
+
+      - name: Validate HTML
+        run: npx --yes html-validate index.html about.html contact.html pipeline.html
+
+      - name: CI completed
+        run: echo "SecureFlow CI checks completed successfully!"
