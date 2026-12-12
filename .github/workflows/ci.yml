@@ -1,0 +1,39 @@
+
+name: SecureFlow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate SecureFlow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project source code
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          required_files=(
+            "index.html"
+            "about.html"
+            "contact.html"
+            "pipeline.html"
+            "css/style.css"
+            "js/script.js"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty file: $file"
+              exit 1
+            fi
+            echo "Verified: $file"
+          done
+
+          echo "All required files are present!"
